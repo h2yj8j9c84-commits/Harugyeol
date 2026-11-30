@@ -1,0 +1,8 @@
+# Cloudflare Pages 캐시 규칙 (dist/ 로 복사된다)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
