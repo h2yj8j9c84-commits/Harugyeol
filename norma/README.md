@@ -57,7 +57,7 @@ python3 business/saas-moat/app/verify.py
 ```
 app/
 ├── index.html
-├── styles.css          # 디자인 시스템 v2 · 쿨 그레이 캔버스 + 순백 카드 + 고대비 텍스트
+├── styles.css          # 디자인 시스템 v2 · 웜 아이보리 캔버스 + 웜 화이트 카드 + 고대비 텍스트
 ├── js/data.js          # 데모 시드 (상대 날짜)
 ├── js/app.js           # 상태·렌더·액션 (프레임워크 없음)
 ├── verify.py           # 브라우저 실측 검증
@@ -69,8 +69,8 @@ app/
 | 항목 | 값 |
 |---|---|
 | 서체 | Pretendard Variable (jsDelivr CDN, 실패 시 Apple SD Gothic Neo 폴백) + `-webkit-font-smoothing: antialiased` |
-| 캔버스 | `#F4F6F9` 위 순백 `#FFFFFF` 카드 · `1px solid #DCE3EC` 테두리 · 이중 레이어 그림자 |
-| 본문 대비 | 제목 `#0B1320`, 본문 `#1E293B`/`#475569`, 라벨 `#5B6B7E` — 모두 WCAG AA(4.5:1) 이상 |
+| 캔버스 | 아이보리 `#F6F3EC` 위 웜 화이트 `#FFFEFB` 카드 · `1px solid #E5DFD3` 테두리 · 이중 레이어 그림자 (보조 서피스 `#EFEAE0` / `#FAF8F3`) |
+| 본문 대비 | 제목 `#0B1320`, 본문 `#1E293B`/`#475569`, 라벨 `#5B6B7E` — 아이보리 바탕에서도 모두 WCAG AA(4.5:1) 이상 유지 |
 | 타입 스케일 | 본문 15px, 보조 라벨 12.5px 이상, 카드 제목 16px, 핵심 숫자 30~33px(`tabular-nums`) |
 | 버튼 | 기본 `min-height:40px`, 보조 34px, 모바일 터치 38~42px |
 | 게이지 | 법적 안전 점수는 SVG 호(arc) 링 — 해상도와 무관하게 선명 |
