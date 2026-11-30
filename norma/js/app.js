@@ -291,9 +291,34 @@
     }
   }
 
+  function scoreTone(sc) { return sc >= 85 ? 'ok' : sc >= 70 ? 'warn' : 'bad'; }
+  function arcPath(cx, cy, r, p) {
+    var a0 = -Math.PI / 2;
+    var a1 = a0 + 2 * Math.PI * Math.max(0.0001, (p - 0.2) / 100);
+    var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+    var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    var large = p > 50 ? 1 : 0;
+    return 'M' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2);
+  }
+  function donut(sc) {
+    var p = Math.max(0, Math.min(100, sc));
+    var val = p >= 99.5
+      ? '<circle class="donut-val" cx="50" cy="50" r="43" fill="none" stroke-width="8"></circle>'
+      : (p > 0.5 ? '<path class="donut-val" d="' + arcPath(50, 50, 43, p) + '" fill="none" stroke-width="8" stroke-linecap="round"></path>' : '');
+    return '<div class="donut tone-' + scoreTone(sc) + '">' +
+      '<svg class="donut-svg" viewBox="0 0 100 100" width="106" height="106" aria-hidden="true" focusable="false">' +
+      '<circle class="donut-track" cx="50" cy="50" r="43" fill="none" stroke-width="8"></circle>' +
+      val +
+      '</svg>' +
+      '<div class="donut-mid"><span class="gauge-num">' + sc + '</span><span class="donut-of">100점 만점</span></div>' +
+      '</div>';
+  }
+
   function viewDashboard() {
     var h = hospital(), risks = riskList(), sc = scoreOf();
     var b = badgeCounts();
+    var sev = { high: 0, mid: 0, low: 0 };
+    risks.forEach(function (r) { if (sev[r.sev] != null) sev[r.sev] += 1; });
     var week = deadlinesOf().filter(function (d) { return !d.doneAt && daysUntil(d.due) <= 7; }).length;
     var expiring = adsOf().filter(function (a) { var s = dispStatus(a); return s === '만료' || s === '만료임박'; }).length;
     var noConsent = reviewsOf().filter(function (r) { return !r.deletedAt && !r.consentAt; }).length;
@@ -314,23 +339,34 @@
       html += '<div class="banner">' + ICON.clients + '<span>대행사 뷰 — <b>' + esc(h.name) + '</b>의 대장을 보고 있습니다. 클라이언트 20곳을 한 화면에서 관리합니다.</span><button class="btn btn-sm right" data-act="nav:clients">클라이언트 목록</button></div>';
     }
 
-    html += '<div class="kpis">' +
-      '<div class="kpi"><div class="k-label">법적 안전 점수</div>' +
-      '<div class="gauge" style="margin-top:10px"><div class="gauge-ring" style="--p:' + sc + '"><span class="gauge-num">' + sc + '</span></div>' +
-      '<div><div style="font-weight:700;font-size:13px">' + scoreLabel(sc) + '</div><div class="hint">위험 요인 ' + b.total + '건 반영</div></div></div>' +
-      '<div class="k-foot">동의·만료·보고·기한을 합산한 자체 지표</div></div>' +
+    var toneChip = scoreTone(sc) === 'ok' ? 'chip-ok' : scoreTone(sc) === 'warn' ? 'chip-warn' : 'chip-bad';
 
-      '<div class="kpi' + (week > 0 ? ' alert' : '') + '"><div class="k-label">이번 주 마감</div>' +
+    html += '<div class="kpis summary">' +
+      '<div class="kpi kpi-score">' +
+      '<div class="score-head"><span class="k-label">법적 안전 점수</span>' +
+      '<span class="chip ' + toneChip + '"><i></i>' + scoreLabel(sc) + '</span></div>' +
+      '<div class="score-body">' + donut(sc) +
+      '<div class="score-side"><div class="sev-list">' +
+      '<div class="sev-line"><span class="dot high"></span><span class="sev-name">위험</span><b>' + sev.high + '</b></div>' +
+      '<div class="sev-line"><span class="dot mid"></span><span class="sev-name">주의</span><b>' + sev.mid + '</b></div>' +
+      '<div class="sev-line"><span class="dot low"></span><span class="sev-name">관찰</span><b>' + sev.low + '</b></div>' +
+      '</div><div class="score-note">동의·만료·보고·기한 합산 · 위험 요인 <b>' + b.total + '건</b></div></div></div>' +
+      '</div>'
+      +
+      '<div class="kpi' + (week > 0 ? ' alert' : '') + '">' +
+      '<div class="k-head"><span class="k-label">이번 주 마감</span><span class="k-tag">D-7 이내</span></div>' +
       '<div class="k-value">' + week + '<small>건</small></div>' +
-      '<div class="k-foot">7일 이내 행정 기한</div><div class="k-bar"><span style="width:' + Math.min(100, week * 25) + '%"></span></div></div>' +
+      '<div class="k-foot">미이행 시 과태료</div><div class="k-bar"><span style="width:' + Math.min(100, week * 25) + '%"></span></div></div>' +
 
-      '<div class="kpi"><div class="k-label">만료 임박 심의필</div>' +
+      '<div class="kpi">' +
+      '<div class="k-head"><span class="k-label">만료 임박 심의필</span><span class="k-tag">D-90</span></div>' +
       '<div class="k-value">' + expiring + '<small>건</small></div>' +
-      '<div class="k-foot">D-90 이내 · 유효기간 3년</div><div class="k-bar"><span style="width:' + Math.min(100, expiring * 20) + '%;background:#D08A15"></span></div></div>' +
+      '<div class="k-foot">만료 후 게시는 위법</div><div class="k-bar"><span style="width:' + Math.min(100, expiring * 20) + '%;background:#B7791A"></span></div></div>' +
 
-      '<div class="kpi' + (noConsent > 0 ? ' alert' : '') + '"><div class="k-label">동의 없는 후기</div>' +
+      '<div class="kpi' + (noConsent > 0 ? ' alert' : '') + '">' +
+      '<div class="k-head"><span class="k-label">동의 없는 후기</span><span class="k-tag">게시 중</span></div>' +
       '<div class="k-value">' + noConsent + '<small>건</small></div>' +
-      '<div class="k-foot">게시 중 · 동의 증빙 없음</div><div class="k-bar"><span style="width:' + Math.min(100, noConsent * 30) + '%;background:#B02A1F"></span></div></div>' +
+      '<div class="k-foot">민원 시 즉시 삭제 대상</div><div class="k-bar"><span style="width:' + Math.min(100, noConsent * 30) + '%;background:#C0392B"></span></div></div>' +
       '</div>';
 
     html += '<div class="grid-main">' +
@@ -338,7 +374,7 @@
       '<div class="right"><button class="btn btn-sm" data-act="gen-report">' + ICON.shield + '소명 리포트</button></div></div>' +
       (risks.length ? risks.slice(0, 6).map(function (r) {
         return '<div class="risk-row"><span class="risk-sev sev-' + r.sev + '"></span>' +
-          '<div><div class="risk-title">' + esc(r.t) + '</div><div class="risk-meta">' + r.m.filter(Boolean).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<span style="color:#C9D3D9">·</span>') + '</div></div>' +
+          '<div><div class="risk-title">' + esc(r.t) + '</div><div class="risk-meta">' + r.m.filter(Boolean).map(function (x) { return '<span class="mi">' + esc(x) + '</span>'; }).join('') + '</div></div>' +
           '<span class="dday ' + ddayClass(r.n) + '">' + (r.n == null ? '' : ddayLabel(r.n)) + '</span>' +
           '<div class="row-act"><button class="btn btn-sm" data-act="nav:' + r.route + '">' + esc(r.label) + '</button></div></div>';
       }).join('') : '<div class="empty">위험 요인이 없습니다. 오늘 대장은 깨끗합니다.</div>') +
@@ -532,7 +568,7 @@
     var nextDue = unreported.slice().sort(function (a, b) { return parseISO(priceDue(a)) - parseISO(priceDue(b)); })[0];
     var html = '<div class="kpis k3">' +
       '<div class="kpi' + (unreported.length ? ' alert' : '') + '"><div class="k-label">보고 대기</div><div class="k-value">' + unreported.length + '<small>건</small></div><div class="k-foot">변경 후 10일 내 심평원 보고</div></div>' +
-      '<div class="kpi"><div class="k-label">다음 보고 기한</div><div class="k-value" style="font-size:24px">' + (nextDue ? ddayLabel(daysUntil(priceDue(nextDue))) : '—') + '</div><div class="k-foot">' + (nextDue ? esc(nextDue.item) : '예정된 보고 없음') + '</div></div>' +
+      '<div class="kpi"><div class="k-label">다음 보고 기한</div><div class="k-value" style="font-size:30px;letter-spacing:-.03em">' + (nextDue ? ddayLabel(daysUntil(priceDue(nextDue))) : '—') + '</div><div class="k-foot">' + (nextDue ? esc(nextDue.item) : '예정된 보고 없음') + '</div></div>' +
       '<div class="kpi"><div class="k-label">등록 항목</div><div class="k-value">' + rows.length + '<small>개</small></div><div class="k-foot">비급여 진료비용 고지 대상</div></div>' +
       '</div>';
 
