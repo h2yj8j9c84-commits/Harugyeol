@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email platform cost calculator (2026 prices) — SendMath</title>
+<meta name="description" content="Work out what beehiiv, Kit, systeme.io, ClickFunnels, GetResponse, MailerLite or AWeber costs at your list size, and what you keep after a platform&#x27;s cut of subscription revenue.">
+<link rel="canonical" href="https://h2yj8j9c84-commits.github.io/Harugyeol/sendmath/calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Email platform cost calculator (2026 prices) — SendMath">
+<meta property="og:description" content="Work out what beehiiv, Kit, systeme.io, ClickFunnels, GetResponse, MailerLite or AWeber costs at your list size, and what you keep after a platform&#x27;s cut of subscription revenue.">
+<meta property="og:url" content="https://h2yj8j9c84-commits.github.io/Harugyeol/sendmath/calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="wordmark" href="index.html"><span class="mark">§</span> SendMath</a>
+    <nav class="nav" aria-label="Main"><a href="compare.html">Compare</a><a href="calculator.html" class="is-active">Calculator</a><a href="reviews.html">Reviews</a><a href="about.html">About</a></nav>
+    <a class="nav-cta" href="calculator.html">Run the numbers</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <p class="kicker">Calculator · pinned to December 1, 2026 prices</p>
+  <h1>Two calculators, one decision.</h1>
+  <p class="dek-lg">First: what the platform costs at your list size. Second: what you keep once a platform takes its cut of subscription revenue. Both run on the same price data as the tables.</p>
+</section>
+<div class="wrap">
+<section class="calc" id="calculator" aria-labelledby="calc-title">
+  <div class="calc-head">
+    <p class="kicker">Calculator 01</p>
+    <h2 id="calc-title">What will the platform cost you?</h2>
+    <p class="dek">Pick your list size. Entry tier, monthly billing, USD, prices read December 1, 2026.</p>
+  </div>
+  <div class="calc-controls">
+    <label class="field" for="listSize">
+      <span>Subscribers on your list</span>
+      <input id="listSize" type="number" inputmode="numeric" min="250" max="25000" step="250" value="1000">
+    </label>
+    <input id="listSizeRange" class="range" type="range" min="250" max="25000" step="250" value="1000" aria-label="List size slider">
+    <fieldset class="plan-pick">
+      <legend>Compare</legend>
+      <label><input type="radio" name="planMode" value="entry" checked> Entry plan</label>
+      <label><input type="radio" name="planMode" value="higher"> Higher tier</label>
+    </fieldset>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <div class="calc-answer">
+      <p class="calc-big"><span id="cheapestName">—</span> <span id="cheapestPrice">—</span><span class="unit">/mo</span></p>
+      <p class="calc-sub" id="cheapestNote">—</p>
+    </div>
+    <ul class="bars" id="costBars"></ul>
+  </div>
+  <p class="calc-foot">Assumes monthly billing and the entry paid plan a creator would realistically buy at that list size. Annual billing is usually 10&ndash;20% cheaper. Prices change: check the vendor page.</p>
+</section>
+
+<section class="calc" id="takehome" aria-labelledby="takehome-title">
+  <div class="calc-head">
+    <p class="kicker">Calculator 02</p>
+    <h2 id="takehome-title">Substack vs beehiiv vs Kit: what you keep</h2>
+    <p class="dek">The 10% question. Enter a subscription price and a number of paying readers.</p>
+  </div>
+  <div class="calc-controls">
+    <label class="field" for="payPrice">
+      <span>Monthly price per paying reader ($)</span>
+      <input id="payPrice" type="number" inputmode="decimal" min="1" max="200" step="1" value="8">
+    </label>
+    <label class="field" for="payReaders">
+      <span>Paying readers</span>
+      <input id="payReaders" type="number" inputmode="numeric" min="1" max="20000" step="10" value="100">
+    </label>
+    <label class="field" for="listForPlan">
+      <span>Total list size (sets the plan)</span>
+      <input id="listForPlan" type="number" inputmode="numeric" min="250" max="25000" step="250" value="1000">
+    </label>
+  </div>
+  <div class="calc-out">
+    <div class="table-wrap">
+      <table class="takehome-table">
+        <thead><tr><th>Platform</th><th>Plan cost</th><th>Platform cut</th><th>Card fees</th><th>You keep</th></tr></thead>
+        <tbody id="takehomeBody"></tbody>
+      </table>
+    </div>
+    <p class="calc-sub" id="takehomeNote" aria-live="polite">—</p>
+  </div>
+  <p class="calc-foot">Card fees use Stripe&rsquo;s US rate of 2.9% + $0.30 per charge, plus 0.7% recurring billing where the platform passes it through. Kit&rsquo;s 3.5% + $0.30 already includes processing. Illustration only, not tax or legal advice.</p>
+</section>
+</div>
+<section class="wrap section narrow">
+  <h2>How to read the output</h2>
+  <p>A $39 plan is not &ldquo;cheap&rdquo; if it charges 3.5% + 30&cent; on every sale and you sell a $5 newsletter. A $59 plan is not &ldquo;expensive&rdquo; if it takes 0% and you sell a $10 newsletter to 300 people. The second calculator is where that flips: at 300 readers paying $10, the 10% cut is $300 a month, which is more than any plan on this page.</p>
+  <p>Two rules keep this honest. Compare total cost at <em>your</em> list size, not at the vendor&rsquo;s headline number. And compare the fee on <em>your</em> price per reader, because a fixed 30&cent; hurts a $5 subscription more than a 10% cut hurts a $30 one.</p>
+  <h2>What the calculators do not include</h2>
+  <ul>
+    <li>Annual billing discounts (usually 10&ndash;20%). The tables use monthly billing, the worse case.</li>
+    <li>International card fees, which Stripe adds on top.</li>
+    <li>Migration, design or deliverability consulting costs.</li>
+    <li>Taxes. Nothing here is tax advice.</li>
+  </ul>
+  <p class="tiny muted">Stripe&rsquo;s standard US rate is 2.9% + $0.30 per domestic card charge, with an extra 1.5% on international cards; recurring billing may add 0.7%. Kit&rsquo;s 3.5% + $0.30 is stated by Kit to include card processing. Substack takes 10% of each transaction plus Stripe fees.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <p class="wordmark sm"><span class="mark">§</span> SendMath</p>
+      <p class="muted">Independent pricing math for creator email platforms. Prices read from each vendor's own pricing page on <strong>December 1, 2026</strong>.</p>
+    </div>
+    <div class="foot-links">
+      <p class="foot-head">Site</p>
+      <a href="compare.html">Comparison table</a>
+      <a href="calculator.html">Cost calculator</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="about.html">Methodology</a>
+    </div>
+    <div class="foot-links">
+      <p class="foot-head">Disclosure</p>
+      <p class="tiny">Some links are affiliate links. If you buy through one, we may earn a commission at no extra cost to you. It never changes a price in a table. <a href="about.html#disclosure">Read the full disclosure</a>.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p class="tiny">© 2026 SendMath. Not affiliated with any vendor mentioned. Prices and commissions change &mdash; verify on the vendor page before you pay.</p>
+  </div>
+</footer>
+<script src="assets/programs.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

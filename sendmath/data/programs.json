@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "verified_on": "2026-12-01",
+    "currency_note": "All prices in USD, monthly billing, entry subscriber tier unless stated. Vendor prices change; each vendor page is linked.",
+    "site_name": "SendMath",
+    "site_tagline": "The cost math behind creator email platforms.",
+    "site_url": "https://sendmath.pages.dev"
+  },
+  "programs": [
+    {
+      "id": "beehiiv",
+      "name": "beehiiv",
+      "placeholder": "[AFF_LINK_BEEHIIV]",
+      "official_url": "https://www.beehiiv.com/partners",
+      "apply_url": "https://partners.dub.co/beehiiv/apply",
+      "network": "Dub",
+      "commission_rate": 0.50,
+      "commission_label": "50% \u2192 up to 60%",
+      "commission_note": "50% at Bronze, 55% Silver, 60% Gold. Applies to each paying customer for 12 months.",
+      "duration_label": "12 months",
+      "duration_months": 12,
+      "cookie": "60 days",
+      "approval": "Application via Dub (reviewed)",
+      "approval_days": "a few business days",
+      "payout": "Dub: bank account (Stripe Express) or USDC",
+      "payout_min": "$10 auto-payout",
+      "payout_schedule": "15th monthly",
+      "hold": "30 days",
+      "entry_plan": "Lite",
+      "entry_price": 59,
+      "entry_at": "up to 1,000 subscribers, billed monthly",
+      "commission_example": 29.50,
+      "revenue_share": "0% of subscription revenue",
+      "best_for": "Paid newsletters and ad-supported publications that want a 0% cut of subscription revenue.",
+      "strengths": [
+        "0% platform cut on paid subscriptions (Stripe fees only)",
+        "Built-in ad network and paid recommendations",
+        "50% partner commission for a full 12 months per paying customer"
+      ],
+      "weaknesses": [
+        "No paid $0 path to partner status in practice: you need an active beehiiv account",
+        "Paid subscriptions need Lite or above ($59/mo at 1,000 subscribers)",
+        "Commission ends at 12 months; payout runs through Dub, not PayPal"
+      ],
+      "korea_note": "Dub pays via Stripe Express bank account or USDC wallet. Korea is not confirmed on Dub's published country list; treat as 'verify at signup' and keep PayPal/PartnerStack programs as the primary Korea rails.",
+      "price_tiers": [
+        {"subs": 500, "lite": 59, "pro": 109},
+        {"subs": 1000, "lite": 59, "pro": 109},
+        {"subs": 2500, "lite": 79, "pro": 149},
+        {"subs": 5000, "lite": 109, "pro": 199},
+        {"subs": 10000, "lite": 139, "pro": 239},
+        {"subs": 25000, "lite": 199, "pro": 349}
+      ],
+      "sources": [
+        "https://www.beehiiv.com/partners",
+        "https://www.beehiiv.com/pricing",
+        "https://beehiivhelp.zendesk.com/hc/en-us/articles/13091611134103-How-to-join-the-Partner-Program-and-get-your-partner-link"
+      ]
+    },
+    {
+      "id": "kit",
+      "name": "Kit (ConvertKit)",
+      "placeholder": "[AFF_LINK_KIT]",
+      "official_url": "https://kit.com/affiliate",
+      "apply_url": "https://kit.com/affiliate",
+      "network": "PartnerStack",
+      "commission_rate": 0.50,
+      "commission_label": "50% for 12 months",
+      "commission_note": "50% of each referral's payments for the first 12 months. Refer 10+ customers in a year and you also earn 10% recurring for as long as they stay.",
+      "duration_label": "12 months (+10% lifetime at 10+ referrals/yr)",
+      "duration_months": 12,
+      "cookie": "90 days",
+      "approval": "Human review, 2\u20133 business days",
+      "approval_days": "2\u20133 business days",
+      "payout": "PartnerStack: Stripe, PayPal, or direct deposit",
+      "payout_min": "$5",
+      "payout_schedule": "around the 13th monthly",
+      "hold": "31 days",
+      "entry_plan": "Creator",
+      "entry_price": 39,
+      "entry_at": "up to 1,000 subscribers, billed monthly",
+      "commission_example": 19.50,
+      "revenue_share": "3.5% + 30\u00a2 per sale (card processing included)",
+      "best_for": "Creator businesses that sell courses or digital products and need automation on a small budget.",
+      "strengths": [
+        "Free up to 10,000 subscribers with unlimited broadcasts",
+        "90-day cookie \u2014 the longest of the seven programs here",
+        "Payouts land in PayPal, Stripe or a bank account via PartnerStack"
+      ],
+      "weaknesses": [
+        "No visual automations or sequences on the free plan",
+        "50% stops at 12 months unless you refer 10+ customers a year",
+        "Human review: you can be turned down without a content site"
+      ],
+      "korea_note": "PartnerStack pays Korea directly: PayPal (2%, max $20), Stripe, or direct deposit via Airwallex (KRW local network or USD by SWIFT).",
+      "price_tiers": [
+        {"subs": 500, "creator": 39, "pro": 79},
+        {"subs": 1000, "creator": 39, "pro": 79},
+        {"subs": 2500, "creator": 59, "pro": 99},
+        {"subs": 5000, "creator": 89, "pro": 139},
+        {"subs": 10000, "creator": 139, "pro": 189},
+        {"subs": 25000, "creator": 199, "pro": 279}
+      ],
+      "sources": [
+        "https://kit.com/affiliate",
+        "https://help.kit.com/en/articles/2502473-kit-affiliate-commissions-faq",
+        "https://market.partnerstack.com/program/kit",
+        "https://kit.com/pricing"
+      ]
+    },
+    {
+      "id": "systeme",
+      "name": "systeme.io",
+      "placeholder": "[AFF_LINK_SYSTEME]",
+      "official_url": "https://systeme.io/affiliate-program",
+      "apply_url": "https://systeme.io/affiliate-program",
+      "network": "In-house",
+      "commission_rate": 0.60,
+      "commission_label": "60% lifetime",
+      "commission_note": "60% of every payment, for as long as the referred account stays subscribed. Attribution is permanent once someone signs up free through your link.",
+      "duration_label": "Lifetime",
+      "duration_months": 999,
+      "cookie": "Lifetime attribution (account-tagged)",
+      "approval": "None \u2014 automatic on signup",
+      "approval_days": "instant",
+      "payout": "PayPal or wire transfer",
+      "payout_min": "$30",
+      "payout_schedule": "10th monthly, 30-day hold",
+      "hold": "30 days",
+      "entry_plan": "Webinar",
+      "entry_price": 47,
+      "entry_at": "up to 10,000 contacts, billed monthly",
+      "commission_example": 28.20,
+      "revenue_share": "0% transaction fee",
+      "best_for": "Funnel-plus-email buyers who want the largest recurring cut available.",
+      "strengths": [
+        "Highest rate in this set: 60% for the life of the subscription",
+        "No application, no audience requirement, instant approval",
+        "Permanent attribution: a free signup today can pay you in two years"
+      ],
+      "weaknesses": [
+        "PayPal or wire only \u2014 no Stripe or direct deposit",
+        "$30 minimum and a 30-day hold before commissions clear",
+        "Low entry price ($17 Startup) drags the average commission down"
+      ],
+      "korea_note": "PayPal (withdraw to a Korean bank account) or wire transfer. Minimum $30, paid on the 10th.",
+      "price_tiers": [
+        {"subs": 500, "startup": 0, "webinar": 0, "unlimited": 0},
+        {"subs": 1000, "startup": 0, "webinar": 0, "unlimited": 0},
+        {"subs": 2500, "startup": 17, "webinar": 17, "unlimited": 17},
+        {"subs": 5000, "startup": 17, "webinar": 17, "unlimited": 17},
+        {"subs": 10000, "startup": 47, "webinar": 47, "unlimited": 47},
+        {"subs": 25000, "startup": 97, "webinar": 97, "unlimited": 97}
+      ],
+      "sources": [
+        "https://systeme.io/affiliate-program",
+        "https://systeme.io/affiliate-agreement",
+        "https://systeme.io/pricing"
+      ]
+    },
+    {
+      "id": "clickfunnels",
+      "name": "ClickFunnels",
+      "placeholder": "[AFF_LINK_CLICKFUNNELS]",
+      "official_url": "https://www.clickfunnels.com/affiliate",
+      "apply_url": "https://www.clickfunnels.com/affiliate",
+      "network": "In-house (Tipalti payouts)",
+      "commission_rate": 0.30,
+      "commission_label": "30% recurring",
+      "commission_note": "30% of every subscription payment, monthly and annual plans, for as long as the customer stays.",
+      "duration_label": "Lifetime of the subscription",
+      "duration_months": 999,
+      "cookie": "45 days, sticky",
+      "approval": "Free affiliate account, no paid plan required",
+      "approval_days": "same day",
+      "payout": "Tipalti: wire, global ACH, PayPal, check",
+      "payout_min": "$100",
+      "payout_schedule": "1st and 15th monthly",
+      "hold": "45 days",
+      "entry_plan": "Launch",
+      "entry_price": 97,
+      "entry_at": "10,000 contacts, billed monthly",
+      "commission_example": 29.10,
+      "revenue_share": "n/a (funnel and email platform)",
+      "best_for": "Offer owners with high-ticket funnels, where one referral is worth $29\u2013$59 a month.",
+      "strengths": [
+        "$97+ entry price makes every referral worth $29+ a month",
+        "Recurring for the life of the subscription",
+        "Sticky 45-day cookie"
+      ],
+      "weaknesses": [
+        "$100 minimum and 45-day cooling-off before the first payout",
+        "Tipalti requires W-8BEN collection for non-US affiliates",
+        "Higher price means fewer people convert from an article"
+      ],
+      "korea_note": "Tipalti supports Korea by wire and PayPal; local ACH is not available. W-8BEN is required before payout.",
+      "price_tiers": [
+        {"subs": 500, "launch": 97, "scale": 197},
+        {"subs": 1000, "launch": 97, "scale": 197},
+        {"subs": 2500, "launch": 97, "scale": 197},
+        {"subs": 5000, "launch": 97, "scale": 197},
+        {"subs": 10000, "launch": 97, "scale": 197},
+        {"subs": 25000, "launch": 197, "scale": 197}
+      ],
+      "sources": [
+        "https://support.myclickfunnels.com/docs/getting-started-with-clickfunnels-affiliate-program/",
+        "https://support.myclickfunnels.com/docs/cf-affiliate-using-tipalti-to-receive-affiliate-commissions/",
+        "https://support.myclickfunnels.com/docs/clickfunnels-pricing/"
+      ]
+    },
+    {
+      "id": "getresponse",
+      "name": "GetResponse",
+      "placeholder": "[AFF_LINK_GETRESPONSE]",
+      "official_url": "https://www.getresponse.com/affiliate-programs",
+      "apply_url": "https://www.getresponse.com/affiliate-programs",
+      "network": "PartnerStack",
+      "commission_rate": 0.40,
+      "commission_label": "40% (up to 60%)",
+      "commission_note": "40% for 12 months at Bronze; 50% at 50+ sales in 12 months, 60% at 100+.",
+      "duration_label": "12 months",
+      "duration_months": 12,
+      "cookie": "90 days",
+      "approval": "PartnerStack application",
+      "approval_days": "a few business days",
+      "payout": "PartnerStack: PayPal, wire, ACH (US), Euro transfer (EU)",
+      "payout_min": "$50",
+      "payout_schedule": "13th\u201320th monthly (vendor pages differ)",
+      "hold": "60-day verification on some programs",
+      "entry_plan": "Starter",
+      "entry_price": 19,
+      "entry_at": "1,000 contacts, monthly, \u20ac13.60 listed (approx. USD)",
+      "commission_example": 23.60,
+      "revenue_share": "n/a",
+      "best_for": "Mid-market senders who need webinars and e-commerce automation on one bill.",
+      "strengths": [
+        "80% headroom: 60% at 100+ sales in 12 months",
+        "90-day cookie",
+        "Wide payout menu through PartnerStack"
+      ],
+      "weaknesses": [
+        "Entry plan is cheap ($19), so early commissions are small",
+        "Vendor pages disagree on the exact payout date",
+        "Prices are quoted in EUR to EU visitors"
+      ],
+      "korea_note": "PartnerStack rails (PayPal / Airwallex direct deposit) apply, with a $50 minimum.",
+      "price_tiers": [
+        {"subs": 500, "starter": 16, "marketer": 54},
+        {"subs": 1000, "starter": 16, "marketer": 54},
+        {"subs": 2500, "starter": 27, "marketer": 69},
+        {"subs": 5000, "starter": 48, "marketer": 82},
+        {"subs": 10000, "starter": 69, "marketer": 98},
+        {"subs": 25000, "starter": 148, "marketer": 188}
+      ],
+      "sources": [
+        "https://www.getresponse.com/affiliate-programs",
+        "https://www.getresponse.com/help/when-will-i-get-paid.html",
+        "https://www.getresponse.com/pricing"
+      ]
+    },
+    {
+      "id": "mailerlite",
+      "name": "MailerLite",
+      "placeholder": "[AFF_LINK_MAILERLITE]",
+      "official_url": "https://www.mailerlite.com/affiliate",
+      "apply_url": "https://www.mailerlite.com/affiliate",
+      "network": "Trackdesk (Tipalti payouts)",
+      "commission_rate": 0.30,
+      "commission_label": "30% lifetime",
+      "commission_note": "30% of every payment for as long as the referral stays a paying customer.",
+      "duration_label": "Lifetime",
+      "duration_months": 999,
+      "cookie": "45 days",
+      "approval": "Reviewed application, up to 10 business days",
+      "approval_days": "up to 10 business days",
+      "payout": "Trackdesk + Tipalti: PayPal, direct deposit, wire",
+      "payout_min": "$100 + 2 unique sales",
+      "payout_schedule": "weekly settlements once eligible",
+      "hold": "30 days",
+      "entry_plan": "Power",
+      "entry_price": 25,
+      "entry_at": "500 subscribers, billed monthly",
+      "commission_example": 11.70,
+      "revenue_share": "n/a",
+      "best_for": "Budget-conscious senders with big lists, where 30% lifetime beats a higher rate on a small price.",
+      "strengths": [
+        "Lifetime recurring, not a 12-month window",
+        "Cheapest paid entry of the group ($12 Comfort)",
+        "$0 plan up to 250 subscribers"
+      ],
+      "weaknesses": [
+        "Longest review in this set (up to 10 business days)",
+        "$100 minimum plus 2 unique sales before the first payout",
+        "Low plan prices mean low commission per referral"
+      ],
+      "korea_note": "Tipalti pays PayPal, direct deposit or wire; confirm Korea support in Trackdesk before you rely on it.",
+      "price_tiers": [
+        {"subs": 500, "comfort": 12, "power": 25},
+        {"subs": 1000, "comfort": 19, "power": 39},
+        {"subs": 2500, "comfort": 33, "power": 49},
+        {"subs": 5000, "comfort": 49, "power": 69},
+        {"subs": 10000, "comfort": 89, "power": 129},
+        {"subs": 25000, "comfort": 179, "power": 239}
+      ],
+      "sources": [
+        "https://www.mailerlite.com/affiliate",
+        "https://www.mailerlite.com/legal/affiliate-program-terms",
+        "https://www.mailerlite.com/pricing.md"
+      ]
+    },
+    {
+      "id": "aweber",
+      "name": "AWeber",
+      "placeholder": "[AFF_LINK_AWEBER]",
+      "official_url": "https://www.aweber.com/advocates.htm",
+      "apply_url": "https://www.aweber.com/advocates.htm",
+      "network": "In-house (Advocate program)",
+      "commission_rate": 0.30,
+      "commission_label": "30% \u2192 up to 50%",
+      "commission_note": "30% for 0\u201399 new paid accounts in a trailing year, 40% at 100\u2013499, 50% at 500+. Recurring for the life of the account.",
+      "duration_label": "Lifetime of the account",
+      "duration_months": 999,
+      "cookie": "90 days",
+      "approval": "Advocate account application",
+      "approval_days": "1\u20135 business days",
+      "payout": "PayPal only",
+      "payout_min": "$50 non-US",
+      "payout_schedule": "1st monthly (net 30)",
+      "hold": "net 30",
+      "entry_plan": "Plus",
+      "entry_price": 30,
+      "entry_at": "500 subscribers, billed monthly",
+      "commission_example": 9.00,
+      "revenue_share": "n/a",
+      "best_for": "Small lists and course sellers who want a $0 start and a payout method that works in almost any country.",
+      "strengths": [
+        "Recurring for the lifetime of the account",
+        "90-day cookie",
+        "PayPal only, which keeps the payout route simple worldwide"
+      ],
+      "weaknesses": [
+        "Lowest commission per referral of the seven",
+        "PayPal is the only payout method, no exceptions",
+        "$50 minimum for non-US advocates"
+      ],
+      "korea_note": "PayPal only, $50 minimum for non-US advocates. Withdraw from PayPal to a Korean bank account.",
+      "price_tiers": [
+        {"subs": 500, "lite": 15, "plus": 30},
+        {"subs": 1000, "lite": 25, "plus": 45},
+        {"subs": 2500, "lite": 35, "plus": 55},
+        {"subs": 5000, "lite": 60, "plus": 90},
+        {"subs": 10000, "lite": 100, "plus": 135},
+        {"subs": 25000, "lite": 210, "plus": 300}
+      ],
+      "sources": [
+        "https://www.aweber.com/advocates.htm",
+        "https://docs.aweber.com/aweber-advocate-program/faq-customer-referral-program/how-do-i-get-paid",
+        "https://www.aweber.com/pricing.htm"
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "id": "substack",
+      "name": "Substack",
+      "note": "No affiliate program. 10% of paid subscription revenue plus Stripe fees. Used here as the benchmark every other platform is measured against.",
+      "price": 0,
+      "take_rate": 0.10
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "note": "No public recurring affiliate program found on official pages. 0% platform cut on Publisher.",
+      "price": 0,
+      "take_rate": 0.0
+    }
+  ]
+}
