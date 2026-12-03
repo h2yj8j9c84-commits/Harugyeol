@@ -1,6 +1,6 @@
 {
   "_readme": "우진 님이 제휴 계정을 만든 뒤, 각 토큰의 url 에 실제 제휴 링크를 넣고 `python3 site/build.py --links site/affiliates.json` 을 실행하면 사이트 전체에 반영됩니다. url 이 비어 있으면 빌드는 해당 프로그램의 공식 페이지로 연결하고, 콘솔에 'pending' 목록을 출력합니다.",
-  "_updated": "2026-12-03 (systeme.io·ClickFunnels 링크 발급)",
+  "_updated": "2026-12-03 (systeme.io·ClickFunnels·AWeber 링크 발급)",
   "[AFF_LINK_BEEHIIV]": {
     "program": "beehiiv",
     "where": "Dub 파트너 대시보드의 Your Partner Link (예: https://www.beehiiv.com?via=핸들)",
@@ -39,8 +39,8 @@
   },
   "[AFF_LINK_AWEBER]": {
     "program": "AWeber",
-    "where": "Advocate 계정 > referral URL (예: https://www.aweber.com/easy-email.htm?id=XXXXXX)",
+    "where": "Advocate ID 562433 — https://www.aweber.com/users/affiliate/profile 대시보드에서 확인",
     "apply": "https://www.aweber.com/advocates.htm",
-    "url": ""
+    "url": "https://www.aweber.com/easy-email.htm?id=562433"
   }
 }
