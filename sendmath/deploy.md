@@ -3,6 +3,38 @@
 사이트는 빌드 결과물만으로 동작하는 순수 정적 파일입니다(서버·DB·빌드 도구 불필요).
 `site/` 폴더를 그대로 올리면 됩니다.
 
+## 실제 배포 상태 (2026-12-02)
+
+| 항목 | 값 |
+| --- | --- |
+| 배포 URL | https://h2yj8j9c84-commits.github.io/Harugyeol/sendmath/ |
+| 저장소 | `h2yj8j9c84-commits/Harugyeol`, 브랜치 `main`, 경로 `sendmath/` |
+| canonical/sitemap 기준 | `python3 site/build.py --base https://h2yj8j9c84-commits.github.io/Harugyeol/sendmath` |
+| 배포 커밋 | `d28a05d` "Add SendMath: independent email platform cost comparisons" |
+| 남은 자리표시자 | `about.html` 문의 메일 `hello@sendmath.example` (사용자 결정 대기) |
+
+새 저장소(`sendmath-site`)는 만들지 못했습니다. GitHub 연동 토큰에 저장소 생성 권한이 없어
+`gh repo create` 가 `Resource not accessible by integration (createRepository)` 로 실패합니다.
+그래서 이 문서 0절이 허용한 "안전한 경로" 방식으로 기존 Harugyeol 저장소 하위 `sendmath/` 에
+배포했습니다(기존 `norma/` 와 같은 방식). 기존 경로는 그대로 200 응답입니다.
+
+저장소를 옮기거나 도메인을 붙이면 아래를 갱신해야 합니다: `data/programs.json` 의 `meta.site_url`,
+재빌드, 재배포.
+
+### 재배포 절차(현재 구성)
+
+```bash
+cd business/tracks/track-b
+python3 site/build.py --base https://h2yj8j9c84-commits.github.io/Harugyeol/sendmath
+python3 site/verify.py                       # 107 checks, 0 failed 확인
+git clone https://github.com/h2yj8j9c84-commits/Harugyeol.git repos/Harugyeol   # 최초 1회
+rm -rf repos/Harugyeol/sendmath && mkdir -p repos/Harugyeol/sendmath
+(cd site && tar -cf - --exclude=.git --exclude=preview .) | (cd ../repos/Harugyeol/sendmath && tar -xf -)
+cd ../repos/Harugyeol && git add sendmath && git commit -m "sendmath: rebuild" && git push origin main
+```
+
+`/tmp` 은 셸 호출마다 초기화되므로 클론은 워크스페이스 안(`repos/`)에 둡니다.
+
 ## 0. 배포 전 3가지 확인
 
 | 항목 | 현재 값 | 바꿀 곳 |
