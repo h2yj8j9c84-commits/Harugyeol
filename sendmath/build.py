@@ -227,7 +227,7 @@ def parse_front_matter(text):
 # 공통 레이아웃
 # --------------------------------------------------------------------------- #
 NAV = [("compare.html", "Compare"), ("calculator.html", "Calculator"),
-       ("reviews.html", "Reviews"), ("about.html", "About")]
+       ("reviews.html", "Reviews"), ("store.html", "Store"), ("about.html", "About")]
 
 
 def page(path, title, desc, body, base, extra_head="", active=None, body_class=""):
@@ -276,6 +276,7 @@ def page(path, title, desc, body, base, extra_head="", active=None, body_class="
       <a href="{root}compare.html">Comparison table</a>
       <a href="{root}calculator.html">Cost calculator</a>
       <a href="{root}reviews.html">Reviews</a>
+      <a href="{root}store.html">Store</a>
       <a href="{root}about.html">Methodology</a>
     </div>
     <div class="foot-links">
@@ -703,6 +704,75 @@ def build_about(data, aff_urls, base):
                 body, base, active="about.html")
 
 
+STORE_PRODUCTS = [
+    {
+        "kicker": "Start with the free file",
+        "name": "ATS Board Index 2026 — Free Sample",
+        "price": "$0+",
+        "price_note": "pay what you want",
+        "contains": "preview_50.csv · verification report",
+        "url": "https://mangunyson.gumroad.com/l/ats-board-index-sample",
+        "pitch": "50 real boards cut from the 2,820, with every column the paid file has: API endpoint, live role count, remote share, salary-transparency share, roles posted in the last 30 days, top departments and locations, country, request status, check date.",
+    },
+    {
+        "kicker": "The whole index",
+        "name": "ATS Board Index 2026 — Full Index",
+        "price": "$49",
+        "price_note": "one-time",
+        "contains": "CSV · JSON · XLSX · 99,240 roles · 4 scripts",
+        "url": "https://mangunyson.gumroad.com/l/ats-board-index-2026",
+        "pitch": "2,820 verified job-board endpoints and the 99,240 roles they carry, every row checked against a live call on 2026-12-01, with the tools to pull and re-verify the snapshot yourself.",
+    },
+    {
+        "kicker": "Just the board list",
+        "name": "ATS Board Index 2026 — Board List",
+        "price": "$29",
+        "price_note": "one-time",
+        "contains": "CSV · JSON · XLSX · field dictionary",
+        "url": "https://mangunyson.gumroad.com/l/ats-board-index-lite",
+        "pitch": "The company-to-ATS-to-token map on its own — the expensive half of any job-board collector — without the role snapshot you may not need.",
+    },
+    {
+        "kicker": "Stays current",
+        "name": "ATS Board Index — Monthly Refresh",
+        "price": "$12",
+        "price_note": "per month, membership",
+        "contains": "full index, every month",
+        "url": "https://mangunyson.gumroad.com/l/ats-board-index-refresh",
+        "pitch": "For teams that query the index in production: boards that close and endpoints that move get corrected every month instead of once a year.",
+    },
+]
+
+
+def build_store(base):
+    cards = "".join(
+        f"""<article class="pick">
+  <p class="pick-kicker">{p['kicker']}</p>
+  <h3><a href="{p['url']}" target="_blank" rel="noopener">{p['name']}</a></h3>
+  <p>{p['pitch']}</p>
+  <dl class="pick-stats">
+    <div><dt>Price</dt><dd>{p['price']} <span class="tiny">{p['price_note']}</span></dd></div>
+    <div><dt>Files</dt><dd>{p['contains']}</dd></div>
+  </dl>
+  <p class="pick-actions"><a class="pick-link" href="{p['url']}" target="_blank" rel="noopener">View on Gumroad &rarr;</a></p>
+</article>"""
+        for p in STORE_PRODUCTS)
+    body = f"""
+<section class="wrap page-head">
+  <p class="kicker">Store</p>
+  <h1>Datasets we build and sell.</h1>
+  <p class="dek-lg">The comparison tables cover email platforms. This is the other thing we make: hiring data, checked endpoint by endpoint and sold on Gumroad. Same rule as the tables &mdash; what the file holds is written on the box.</p>
+</section>
+<section class="wrap section">
+  <div class="picks">{cards}</div>
+  <p class="tiny muted">Our own products, not affiliate links. Sold through Gumroad in USD; Gumroad shows your local currency at checkout. The licence covers personal and internal team use, including client work &mdash; no reselling or redistributing the files as a dataset.</p>
+</section>
+"""
+    return page("store.html", "Store — ATS Board Index 2026 datasets — SendMath",
+                "The ATS Board Index 2026: 2,820 verified job-board endpoints and 99,240 live roles, with a free 50-board sample to judge the data first.",
+                body, base, active="store.html")
+
+
 def build_article(slug, meta, body_md, aff_urls, base):
     rendered = md(body_md, aff_urls)
     title = meta.get("title", slug)
@@ -784,6 +854,7 @@ def main():
         ("compare.html", build_compare(data, aff_urls, base, links)),
         ("calculator.html", build_calculator(data, aff_urls, base)),
         ("reviews.html", build_reviews(aff_urls, base)),
+        ("store.html", build_store(base)),
         ("about.html", build_about(data, aff_urls, base)),
     ):
         with open(os.path.join(ROOT, fn), "w", encoding="utf-8") as f:

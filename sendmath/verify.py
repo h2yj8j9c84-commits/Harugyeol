@@ -31,7 +31,7 @@ def check(name, ok, detail=""):
 
 
 def pages():
-    out = ["index.html", "compare.html", "calculator.html", "reviews.html", "about.html"]
+    out = ["index.html", "compare.html", "calculator.html", "reviews.html", "store.html", "about.html"]
     cdir = os.path.join(ROOT, "comparisons")
     if os.path.isdir(cdir):
         out += ["comparisons/" + f for f in sorted(os.listdir(cdir)) if f.endswith(".html")]
