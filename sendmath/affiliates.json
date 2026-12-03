@@ -1,6 +1,6 @@
 {
   "_readme": "우진 님이 제휴 계정을 만든 뒤, 각 토큰의 url 에 실제 제휴 링크를 넣고 `python3 site/build.py --links site/affiliates.json` 을 실행하면 사이트 전체에 반영됩니다. url 이 비어 있으면 빌드는 해당 프로그램의 공식 페이지로 연결하고, 콘솔에 'pending' 목록을 출력합니다.",
-  "_updated": "2026-12-03 (systeme.io 링크 발급)",
+  "_updated": "2026-12-03 (systeme.io·ClickFunnels 링크 발급)",
   "[AFF_LINK_BEEHIIV]": {
     "program": "beehiiv",
     "where": "Dub 파트너 대시보드의 Your Partner Link (예: https://www.beehiiv.com?via=핸들)",
@@ -22,8 +22,8 @@
   "[AFF_LINK_CLICKFUNNELS]": {
     "program": "ClickFunnels",
     "where": "Affiliate Dashboard > Affiliate Links",
-    "apply": "https://www.clickfunnels.com/affiliate",
-    "url": ""
+    "apply": "https://www.clickfunnels.com/affiliate-program",
+    "url": "https://www.clickfunnels.com/signup-flow?aff=dce4fc959f7c69174906a9bdfdaaf7b4518d1468b789cd456f76651f8863345e"
   },
   "[AFF_LINK_GETRESPONSE]": {
     "program": "GetResponse",
